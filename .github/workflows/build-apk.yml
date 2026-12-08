@@ -26,8 +26,15 @@ jobs:
       - name: Prepare Web Assets & Capacitor Android
         run: |
           mkdir -p www
-          cp index.html manifest.json www/
-          npm init -y
+          if ls *.zip 1> /dev/null 2>&1; then
+            unzip -o *.zip -d www
+          elif [ -f android17-keyboard.html ]; then
+            cp android17-keyboard.html www/index.html
+          else
+            cp index.html www/
+            [ -f manifest.json ] && cp manifest.json www/
+          fi
+          echo '{"name":"key17-pro","version":"1.0.0"}' > package.json
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "Key17 Pro" "com.key17.pro" --web-dir www
           npx cap add android
