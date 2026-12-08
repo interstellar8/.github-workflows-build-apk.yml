@@ -39,6 +39,11 @@ jobs:
           npx cap init "Key17 Pro" "com.key17.pro" --web-dir www
           npx cap add android
           npx cap sync android
+          cat << 'EOF' >> android/app/build.gradle
+          dependencies {
+              implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.22"))
+          }
+          EOF
 
       - name: Build Debug APK
         run: |
